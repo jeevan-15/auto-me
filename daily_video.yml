@@ -1,0 +1,98 @@
+name: Make today's video
+
+on:
+  workflow_dispatch:
+    inputs:
+      custom_topic:
+        description: "Topic (leave blank to auto-find a trending one)"
+        required: false
+        default: ""
+      tone_override:
+        description: "Tone (optional, e.g. 'eerie and slow-burning')"
+        required: false
+        default: ""
+      your_take:
+        description: "Your own opinion to build the video around (optional, recommended)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}  # newest history, even if this run was queued
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-lato fonts-dejavu-core
+
+      - name: Cache voice model
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-v1.0
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Download voice model
+        run: python download_models.py
+
+      - name: Build video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic }}
+          TONE_OVERRIDE: ${{ inputs.tone_override }}
+          YOUR_TAKE: ${{ inputs.your_take }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          python main.py 2>&1 | tee run.log
+
+      - name: Upload video package
+        uses: actions/upload-artifact@v7
+        with:
+          name: video-${{ github.run_number }}
+          path: output/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+      # Runs only after a successful upload, so failed runs do not burn a topic.
+      - name: Save topic memory
+        run: |
+          git config user.name "video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "history: run ${{ github.run_number }}"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Upload error log
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: error-log-${{ github.run_number }}
+          path: run.log
+          retention-days: 3
+          if-no-files-found: ignore
