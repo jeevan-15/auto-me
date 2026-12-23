@@ -1,3 +1,14 @@
 {
- "videos": []
+ "videos": [
+  {
+   "title": "Why Nature Rhymes: The Eerie Symmetry of Physical Laws",
+   "slug": "why-nature-rhymes-the-eerie-symmetry-of-physical-laws",
+   "core_subject": "Universal Physical Patterns",
+   "angle": "Investigating why vastly different phenomena in physics share the same mathematical equations, suggesting a hidden, underlying structure to reality.",
+   "framework": "mystery_case_file",
+   "hook_style": "shocking_number",
+   "duration_seconds": 618,
+   "date": "2026-12-23"
+  }
+ ]
 }
