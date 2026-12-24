@@ -9,6 +9,16 @@
    "hook_style": "shocking_number",
    "duration_seconds": 618,
    "date": "2026-12-23"
+  },
+  {
+   "title": "Why Your Brain Cancels Your Own Touch",
+   "slug": "why-your-brain-cancels-your-own-touch",
+   "core_subject": "Cerebellar Sensory Attenuation",
+   "angle": "Examining how the cerebellum uses predictive motor signals to mute predictable self-touch while amplifying unexpected external stimuli.",
+   "framework": "hidden_mechanism",
+   "hook_style": "cold_open",
+   "duration_seconds": 653,
+   "date": "2026-12-24"
   }
  ]
 }
