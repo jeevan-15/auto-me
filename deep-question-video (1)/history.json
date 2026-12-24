@@ -19,6 +19,16 @@
    "hook_style": "cold_open",
    "duration_seconds": 653,
    "date": "2026-12-24"
+  },
+  {
+   "title": "The Doorway Effect: Why Moving Rooms Erases Memory",
+   "slug": "the-doorway-effect-why-moving-rooms-erases-memory",
+   "core_subject": "Event Boundary Effect",
+   "angle": "Explore memory architecture to reveal that forgetting why you entered a room is a feature of working memory compartmentalization, not a cognitive glitch.",
+   "framework": "detective_trail",
+   "hook_style": "you_are_there",
+   "duration_seconds": 616,
+   "date": "2026-12-24"
   }
  ]
 }
